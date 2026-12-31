@@ -308,6 +308,19 @@ function parseJsonLoose(s){
 const S = (v, max=300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const hasAr = (v) => /[\u0600-\u06FF]/.test(v || "");
 /* small models sometimes merge the correction into one field: split it back apart */
+/* keeps the correction card readable when the model dumps everything into one field */
+function cleanFix(corr, userText){
+  if(!corr || !corr.had) return corr;
+  const blob = ((corr.wrong||"") + " " + (corr.right||"")).trim();
+  const long = (corr.wrong||"").length > 90 || /[\u0600-\u06FF]/.test(corr.wrong||"") && !/[A-Za-z]/.test(corr.right||"");
+  if(corr.right && !long) return corr;
+  const m = blob.match(/(?:corrected to|correction|correct form|sahh|el-sahh|الصح|الصح:|should be)\s*:?\s*([A-Za-z0-9][A-Za-z0-9' .,!?-]{8,140})/i);
+  let right = m ? m[1].replace(/\s+(?:or similar|let'?s use|and so on).*$/i, "").replace(/[\s,;:.]+$/, "").trim() : "";
+  corr.wrong = (userText || corr.wrong || "").slice(0, 90);
+  corr.right = right;
+  if(!right || (corr.why_ar||"").length > 220 || !hasAr(corr.why_ar||"")) corr.why_ar = "خد بالك من الصيغة الصح في الجملة اللي فوق.";
+  return corr;
+}
 function splitFix(wrong, right){
   if(right) return [wrong, right];
   const m = String(wrong||"").match(/^(.*?)\s*(?:to be corrected to|corrected to|should be|→|->|=>)\s*(.*)$/i);
@@ -606,6 +619,8 @@ function nextTurn(){
   ask(convoPrompt(), SCHEMA_CONVO, vConvo, () => { SES.usedFallback = true; return fallbackConvoTurn(SES.turns); }).then(res => {
     if(res.fatal) toast(res.fatal);
     const d = res.data;
+    const lastUser = [...SES.convo].reverse().find(m => m.role === "user");
+    if(d.correction && d.correction.had) d.correction = cleanFix(d.correction, lastUser ? lastUser.text : ""); 
     if(d.correction && d.correction.had){
       SES.convo.push({role:"note", text:"correction:" + d.correction.wrong + " → " + d.correction.right + " | " + d.correction.why_ar});
       if(!SES.mistake) SES.mistake = d.correction;
