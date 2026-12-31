@@ -414,18 +414,25 @@ function vConvo(raw){
   need(hasEn(en), "tutor line not English");
   need(hasAr(ar), "tutor_ar must be Arabic script, not transliteration");
   const c = raw.correction && typeof raw.correction === "object" ? raw.correction : {};
-  const had = c.had === true;
-  need(had ? (S(c.wrong,120) && S(c.right,120)) : true, "correction incomplete");
+  let had = c.had === true;
+  let wrong = S(c.wrong,140), right = S(c.right,140), why = S(c.why_ar,300);
+  if(had && !hasEn(wrong) && hasEn(right)){ wrong = right; }      // model swapped the fields
+  if(had && !hasEn(wrong)) had = false;                            // nothing usable to show
+  if(had && !right && wrong) right = "";
+  if(had && !hasAr(why)) why = "خد بالك من الصيغة الصح في الجملة اللي فوق.";
   return {tutor_en: en, tutor_ar: ar || "—",
-    correction: {had: had, wrong: S(c.wrong,140), right: S(c.right,140), why_ar: S(c.why_ar,260)},
+    correction: {had: had, wrong: wrong, right: right, why_ar: why},
     chips: A(raw.chips, 3).map(x => S(x, 90)).filter(Boolean)};
 }
 function vCorrection(raw){
   need(raw && typeof raw === "object", "no object");
-  const had = raw.had === true;
-  need(hasAr(S(raw.why_ar,300)), "why_ar must be Arabic script");
-  need(had ? (hasEn(S(raw.wrong,150)) && hasEn(S(raw.right,150))) : true, "correction missing English");
-  return {had: had, wrong: S(raw.wrong,150), right: S(raw.right,150), why_ar: S(raw.why_ar,300), encourage_ar: S(raw.encourage_ar,200)};
+  let had = raw.had === true;
+  let wrong = S(raw.wrong,150), right = S(raw.right,150), why = S(raw.why_ar,300);
+  if(had && !hasEn(wrong) && hasEn(right)){ wrong = right; right = ""; }
+  if(had && !hasEn(wrong)) had = false;
+  need(had ? true : hasAr(why) || !had, "correction unusable");
+  if(!hasAr(why)) why = "راجع الفرق بين الجملتين كويس، وهتلاقي القاعدة بسيطة.";
+  return {had: had, wrong: wrong, right: right, why_ar: why, encourage_ar: S(raw.encourage_ar,200)};
 }
 function vRecap(raw){
   need(raw && typeof raw === "object", "no object");
@@ -576,7 +583,7 @@ Conversation so far:
 ${history}
 
 Tasks:
-1. Check his last message for mistakes. Be strict: wrong verb tense (said "I check" about yesterday), missing -s on he/she/it, wrong verb form after will/did, missing a/an/the, "i" not capitalised, wrong word order, missing plural -s, and misspellings all count. If ANY mistake exists, set correction.had=true, wrong = his exact wrong words (short), right = the fully corrected sentence, why_ar = one simple Egyptian Arabic sentence explaining the rule in his own words. Only when his sentence is fully correct set correction.had=false with empty strings. Never praise a wrong sentence.
+1. Check his last message for mistakes. Be strict: wrong verb tense (said "I check" about yesterday), missing -s on he/she/it, wrong verb form after will/did, missing a/an/the, "i" not capitalised, wrong word order, missing plural -s, and misspellings all count. If ANY mistake exists, set correction.had=true, wrong = ONLY his exact wrong words, right = ONLY the fully corrected sentence (no explanation inside it), why_ar = ONLY the explanation, one simple Egyptian Arabic sentence. Put each in its own field, never merge them. Only when his sentence is fully correct set correction.had=false with empty strings. Never praise a wrong sentence.
 2. Then write the next tutor line: tutor_en = one short friendly sentence/question in English (max 14 words) that reacts to what he said and keeps the conversation going. tutor_ar = the same line in Egyptian Arabic so he understands.
 3. chips = 3 very short example answers he could give (English, max 6 words each), as help only.
 Return JSON: {"tutor_en":string,"tutor_ar":string,"correction":{"had":boolean,"wrong":string,"right":string,"why_ar":string},"chips":[string]}`;
@@ -605,7 +612,7 @@ function renderTurn(d){
     <div class="card">
       ${history}
       ${d.correction && d.correction.had ? `<div class="bubble corr"><span class="dim">تصحيح سريع</span>
-        <div class="en">${esc(d.correction.wrong)} → ${esc(d.correction.right)}</div>
+        <div class="en">${esc(d.correction.wrong)}${d.correction.right ? " → " + esc(d.correction.right) : ""}</div>
         <p class="dim" style="margin:6px 0 0">${esc(d.correction.why_ar)}</p></div>` : ""}
       <div class="bubble"><span class="dim">المدرّب</span>
         <div class="en tutor-en">${esc(d.tutor_en)}</div>
@@ -668,7 +675,7 @@ function renderCorrection(c){
     <div class="card ${c.had ? "corr" : "fixed"}">
       <h2>${c.had ? "أهم غلطة النهاردة" : "مفيش غلطة كبيرة"}</h2>
       ${c.had ? `<div class="en" style="font-size:1.05rem;text-decoration:line-through;opacity:.8">${esc(c.wrong)}</div>
-      <div class="en" style="font-size:1.15rem;font-weight:700;margin-top:6px">${esc(c.right)}</div>` : ""}
+      ${c.right ? `<div class="en" style="font-size:1.15rem;font-weight:700;margin-top:6px">${esc(c.right)}</div>` : ""}` : ""}
       <p style="margin-top:10px">${esc(c.why_ar)}</p>
       ${c.encourage_ar ? `<p class="dim">${esc(c.encourage_ar)}</p>` : ""}
     </div>`;
