@@ -47,7 +47,7 @@ label{font-size:.9rem;color:var(--dim);display:block;margin-top:10px}
 .word{font-size:1.8rem;font-weight:800;letter-spacing:.3px;direction:ltr;text-align:center}
 .emoji{font-size:4.4rem;line-height:1;text-align:center;margin:6px 0}
 .center{text-align:center}
-.chip{display:inline-block;background:#0b1017;border:1px solid var(--line);color:var(--txt);
+.chip{direction:ltr;unicode-bidi:plaintext;text-align:left;display:inline-block;background:#0b1017;border:1px solid var(--line);color:var(--txt);
   border-radius:12px;padding:9px 12px;font-size:.9rem;margin:6px 6px 0 0;cursor:pointer}
 .chip:active{border-color:var(--accent)}
 .bubble{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0}
@@ -651,7 +651,7 @@ function renderTurn(d){
   $("stageFoot").innerHTML = `
     <div class="card soft">
       <label for="ans">ردّك بالإنجليزي</label>
-      <textarea id="ans" placeholder="Type your answer in English..."></textarea>
+      <textarea id="ans" dir="auto" placeholder="Type your answer in English..."></textarea>
       <button id="sendAns">ابعت</button>
       <button class="ghost" id="skipAns">عدّي السؤال ده</button>
     </div>`;
