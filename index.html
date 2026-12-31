@@ -85,7 +85,7 @@ li{margin-bottom:6px}
     <h2>١. هات المفتاح</h2>
     <p class="dim">افتح الرابط ده من المتصفح:</p>
     <p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent)">aistudio.google.com/apikey</a></p>
-    <p class="dim">سجّل بحساب جوجل ← اضغط <b>Create API key</b> ← انسخ المفتاح (يبدأ بـ AIza). مفيش فلوس ومفيش كارت، والخطة المجانية كافية.</p>
+    <p class="dim">سجّل بحساب جوجل ← اضغط <b>Create API key</b> ← انسخ المفتاح. مفيش فلوس ومفيش كارت، والخطة المجانية كافية.</p>
   </div>
 
   <div class="card">
@@ -95,8 +95,10 @@ li{margin-bottom:6px}
     <div class="row" style="margin-top:10px">
       <label style="margin:0;flex:1" for="modelIn">الموديل</label>
       <select id="modelIn" style="width:auto;background:#0b1017;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px">
-        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        <option value="gemini-flash-lite-latest">gemini-flash-lite-latest (الأسرع)</option>
+        <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+        <option value="gemini-flash-latest">gemini-flash-latest</option>
       </select>
     </div>
     <button id="btnSaveKey">احفظ واختبر</button>
@@ -254,32 +256,45 @@ Rules:
 - Return ONLY valid JSON matching the requested shape. No markdown, no commentary.`;
 
 function key(){ return store.raw(K.key, ""); }
-function modelName(){ return store.raw(K.model, "gemini-2.5-flash"); }
+function modelName(){ return store.raw(K.model, "gemini-flash-lite-latest"); }
 
-async function gemini(prompt, schema){
+async function geminiCall(model, prompt, schema){
   const k = key();
-  if(!k) throw new Error("NOKEY");
   const body = {
     contents: [{role:"user", parts:[{text: prompt}]}],
     systemInstruction: {parts:[{text: SYS}]},
     generationConfig: Object.assign({temperature:0.75, topP:0.9, maxOutputTokens:3000, responseMimeType:"application/json"},
-      /^gemini-2\.5/.test(modelName()) ? {thinkingConfig:{thinkingBudget:0}} : {},
+      /^gemini-2\.5/.test(model) ? {thinkingConfig:{thinkingBudget:0}} : {},
       schema ? {responseSchema: schema} : {})
   };
-  const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName()) + ":generateContent?key=" + encodeURIComponent(k);
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(k);
   const res = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
   const txt = await res.text();
   if(!res.ok){
     let detail = "";
     try{ detail = (JSON.parse(txt).error||{}).message || ""; }catch(e){ detail = txt.slice(0,180); }
     const err = new Error("HTTP " + res.status + " " + detail);
-    err.status = res.status; err.detail = detail; throw err;
+    err.status = res.status; err.detail = detail; err.model = model; throw err;
   }
   let data; try{ data = JSON.parse(txt); }catch(e){ throw new Error("BADJSON_RESPONSE"); }
   const cand = (data.candidates||[])[0];
   if(!cand) throw new Error("NO_CANDIDATE");
   const parts = ((cand.content||{}).parts||[]).map(p => p.text || "").join("");
   return parseJsonLoose(parts);
+}
+/* tries the chosen model first, then the light fallbacks, so a busy or retired model never stops the lesson */
+async function gemini(prompt, schema){
+  if(!key()) throw new Error("NOKEY");
+  const chain = [modelName(), "gemini-3.5-flash-lite", "gemini-flash-lite-latest"].filter((v,i,a) => a.indexOf(v) === i);
+  let lastErr = null;
+  for(const m of chain){
+    try{ return await geminiCall(m, prompt, schema); }
+    catch(e){
+      lastErr = e;
+      if(e.status === 400 || e.status === 403) throw e;   // bad key: stop
+    }
+  }
+  throw lastErr || new Error("NO_MODEL");
 }
 function parseJsonLoose(s){
   if(!s) throw new Error("EMPTY");
@@ -291,6 +306,8 @@ function parseJsonLoose(s){
 
 /* validation helpers */
 const S = (v, max=300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const hasAr = (v) => /[\u0600-\u06FF]/.test(v || "");
+const hasEn = (v) => /[A-Za-z]/.test(v || "");
 const A = (v, max=10) => (Array.isArray(v) ? v.slice(0, max) : []);
 function need(cond, why){ if(!cond){ const e = new Error("INVALID:" + why); e.invalid = why; throw e; } }
 
@@ -303,7 +320,7 @@ async function ask(prompt, schema, validate, fallback){
       if(out) return {ok:true, data: out};
     }catch(e){
       lastErr = e;
-      if(e.status === 400 || e.status === 403) return {ok:false, data: fallback(), fatal:"المفتاح مش مقبول. راجع المفتاح من ⚙︎", err:e};
+      if(e.status === 400 || e.status === 401 || e.status === 403) return {ok:false, data: fallback(), fatal:"المفتاح مش مقبول. راجع المفتاح من ⚙︎", err:e};
       if(e.status === 429) return {ok:false, data: fallback(), fatal:"الخطة المجانية خلصت حصتها دلوقتي. جرّب بعد شوية أو بدّل الموديل.", err:e};
       if(e.status === 404) return {ok:false, data: fallback(), fatal:"الموديل ده مش متاح على مفتاحك. بدّله من ⚙︎.", err:e};
     }
@@ -386,7 +403,7 @@ function vWords(raw){
   const ws = A(raw.words, 5).map(w => ({
     en: S(w.en, 40), ar: S(w.ar, 60), emoji: S(w.emoji, 8) || "📘",
     example: S(w.example, 120), example_ar: S(w.example_ar, 160), note_ar: S(w.note_ar, 160)
-  })).filter(w => w.en && w.ar && w.example);
+  })).filter(w => hasEn(w.en) && hasAr(w.ar) && hasEn(w.example));
   need(ws.length === 5, "need 5 usable words, got " + ws.length);
   return {words: ws, topic_ar: S(raw.topic_ar, 80) || "كلمات جديدة"};
 }
@@ -394,7 +411,8 @@ function vConvo(raw){
   need(raw && typeof raw === "object", "no object");
   const en = S(raw.tutor_en, 200), ar = S(raw.tutor_ar, 240);
   need(en.length > 2, "empty tutor line");
-  need(/[a-zA-Z]/.test(en), "tutor line not English");
+  need(hasEn(en), "tutor line not English");
+  need(hasAr(ar), "tutor_ar must be Arabic script, not transliteration");
   const c = raw.correction && typeof raw.correction === "object" ? raw.correction : {};
   const had = c.had === true;
   need(had ? (S(c.wrong,120) && S(c.right,120)) : true, "correction incomplete");
@@ -405,7 +423,8 @@ function vConvo(raw){
 function vCorrection(raw){
   need(raw && typeof raw === "object", "no object");
   const had = raw.had === true;
-  need(had ? (S(raw.wrong,140) && S(raw.right,140) && S(raw.why_ar,260)) : S(raw.why_ar, 260) !== "" || true, "correction incomplete");
+  need(hasAr(S(raw.why_ar,300)), "why_ar must be Arabic script");
+  need(had ? (hasEn(S(raw.wrong,150)) && hasEn(S(raw.right,150))) : true, "correction missing English");
   return {had: had, wrong: S(raw.wrong,150), right: S(raw.right,150), why_ar: S(raw.why_ar,300), encourage_ar: S(raw.encourage_ar,200)};
 }
 function vRecap(raw){
@@ -783,7 +802,7 @@ async function testKey(){
     return false;
   }catch(e){
     let m = "المفتاح مش شغال: " + (e.message||"خطأ");
-    if(e.status === 400 || e.status === 403) m = "المفتاح غلط أو مش مفعّل. انسخه تاني من AI Studio (يبدأ بـ AIza).";
+    if(e.status === 400 || e.status === 401 || e.status === 403) m = "المفتاح غلط أو مش مفعّل. انسخه تاني من AI Studio ← API Keys.";
     if(e.status === 429) m = "المفتاح شغال بس الحصة المجانية خلصت دلوقتي. جرّب بعد شوية.";
     if(e.status === 404) m = "الموديل " + modelName() + " مش متاح على المفتاح ده. جرّب gemini-2.0-flash.";
     if(e.message === "Failed to fetch") m = "المتصفح مش عارف يوصل لجوجل. اتأكد من النت وجرّب تاني.";
