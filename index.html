@@ -288,7 +288,7 @@ async function gemini(prompt, schema){
   const chain = [modelName(), "gemini-3.5-flash-lite", "gemini-flash-lite-latest"].filter((v,i,a) => a.indexOf(v) === i);
   let lastErr = null;
   for(const m of chain){
-    try{ return await geminiCall(m, prompt, schema); }
+    try{ const r = await geminiCall(m, prompt, schema); SES.modelCalls++; return r; }
     catch(e){
       lastErr = e;
       if(e.status === 400 || e.status === 403) throw e;   // bad key: stop
@@ -442,7 +442,7 @@ const STAGES = [
   {id:"correction", label:"تصحيح", w:10},
   {id:"recap", label:"ملخص", w:5}
 ];
-const SES = {stage:"review", words:[], convo:[], turns:0, mistake:null, reviewQueue:[], started:0, tick:null, modelErrors:0, usedFallback:false};
+const SES = {stage:"review", words:[], convo:[], turns:0, mistake:null, reviewQueue:[], started:0, tick:null, modelErrors:0, usedFallback:false, modelCalls:0};
 
 function showScreen(id){
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
@@ -480,7 +480,7 @@ function minutesUsed(){ return Math.max(1, Math.round((Date.now() - SES.started)
 
 function startSession(){
   if(!key()){ showScreen("s-setup"); return; }
-  Object.assign(SES, {stage:"review", words:[], convo:[], turns:0, mistake:null, modelErrors:0, usedFallback:false});
+  Object.assign(SES, {stage:"review", words:[], convo:[], turns:0, mistake:null, modelErrors:0, usedFallback:false, modelCalls:0});
   SES.reviewQueue = dueCards().slice(0, 5);
   showScreen("s-session"); startTimer();
   if(SES.reviewQueue.length) renderReview(); else startWords();
@@ -576,7 +576,7 @@ Conversation so far:
 ${history}
 
 Tasks:
-1. If his last message has an English mistake, correct ONLY the most important one: set correction.had=true, wrong = his exact wrong phrase (short), right = the corrected phrase, why_ar = one simple Egyptian Arabic sentence explaining why. If it is fine or there is no message yet, correction.had=false and leave the other fields empty.
+1. Check his last message for mistakes. Be strict: wrong verb tense (said "I check" about yesterday), missing -s on he/she/it, wrong verb form after will/did, missing a/an/the, "i" not capitalised, wrong word order, missing plural -s, and misspellings all count. If ANY mistake exists, set correction.had=true, wrong = his exact wrong words (short), right = the fully corrected sentence, why_ar = one simple Egyptian Arabic sentence explaining the rule in his own words. Only when his sentence is fully correct set correction.had=false with empty strings. Never praise a wrong sentence.
 2. Then write the next tutor line: tutor_en = one short friendly sentence/question in English (max 14 words) that reacts to what he said and keeps the conversation going. tutor_ar = the same line in Egyptian Arabic so he understands.
 3. chips = 3 very short example answers he could give (English, max 6 words each), as help only.
 Return JSON: {"tutor_en":string,"tutor_ar":string,"correction":{"had":boolean,"wrong":string,"right":string,"why_ar":string},"chips":[string]}`;
@@ -596,7 +596,9 @@ function nextTurn(){
   });
 }
 function renderTurn(d){
-  const history = SES.convo.filter(m => m.role === "user" || m.role === "tutor").map(m =>
+  const msgs = SES.convo.filter(m => m.role === "user" || m.role === "tutor");
+  if(msgs.length && msgs[msgs.length-1].role === "tutor" && msgs[msgs.length-1].text === d.tutor_en) msgs.pop();
+  const history = msgs.map(m =>
     `<div class="bubble ${m.role === "user" ? "me" : ""}"><span class="dim">${m.role === "user" ? "انت" : "المدرّب"}</span><div class="${m.role === "tutor" ? "en tutor-en" : ""}">${esc(m.text)}</div></div>`
   ).join("");
   $("stageBody").innerHTML = `
@@ -628,6 +630,8 @@ function renderTurn(d){
 function sendAnswer(text){
   const t = (text||"").trim();
   if(t.length < 1){ toast("اكتب رد قصير الأول"); return; }
+  if(SES.busy){ return; }
+  SES.busy = true; setTimeout(() => { SES.busy = false; }, 1500);
   SES.convo.push({role:"user", text:t});
   SES.turns++;
   nextTurn();
@@ -696,7 +700,7 @@ function finishSession(recap){
   SES.words.forEach(upsertWord);
   const mins = minutesUsed();
   bumpStats(mins);
-  addLog({date: today(), minutes: mins, words: SES.words.map(w => w.en), mistake: SES.mistake ? SES.mistake.right : "", fallback: SES.usedFallback});
+  addLog({date: today(), minutes: mins, words: SES.words.map(w => w.en), mistake: SES.mistake ? SES.mistake.right : "", fallback: SES.modelCalls === 0});
   stageDone("recap");
   clearInterval(SES.tick);
   $("stageBody").innerHTML = `
