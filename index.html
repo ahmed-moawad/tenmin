@@ -307,6 +307,16 @@ function parseJsonLoose(s){
 /* validation helpers */
 const S = (v, max=300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const hasAr = (v) => /[\u0600-\u06FF]/.test(v || "");
+/* small models sometimes merge the correction into one field: split it back apart */
+function splitFix(wrong, right){
+  if(right) return [wrong, right];
+  const m = String(wrong||"").match(/^(.*?)\s*(?:to be corrected to|corrected to|should be|→|->|=>)\s*(.*)$/i);
+  if(!m) return [wrong, ""];
+  let w = m[1].trim();
+  let r = m[2].replace(/\s+(?:to explain|because|since|explained)\b[\s\S]*$/i, "").trim();
+  r = r.replace(/[\s,;:.]+$/, "");
+  return [w, r];
+}
 const hasEn = (v) => /[A-Za-z]/.test(v || "");
 const A = (v, max=10) => (Array.isArray(v) ? v.slice(0, max) : []);
 function need(cond, why){ if(!cond){ const e = new Error("INVALID:" + why); e.invalid = why; throw e; } }
@@ -415,8 +425,9 @@ function vConvo(raw){
   need(hasAr(ar), "tutor_ar must be Arabic script, not transliteration");
   const c = raw.correction && typeof raw.correction === "object" ? raw.correction : {};
   let had = c.had === true;
-  let wrong = S(c.wrong,140), right = S(c.right,140), why = S(c.why_ar,300);
-  if(had && !hasEn(wrong) && hasEn(right)){ wrong = right; }      // model swapped the fields
+  let wrong = S(c.wrong,400), right = S(c.right,200), why = S(c.why_ar,300);
+  if(had && !hasEn(wrong) && hasEn(right)){ wrong = right; right = ""; }   // model swapped the fields
+  if(had){ const sp = splitFix(wrong, right); wrong = S(sp[0], 140); right = S(sp[1], 160); }
   if(had && !hasEn(wrong)) had = false;                            // nothing usable to show
   if(had && !right && wrong) right = "";
   if(had && !hasAr(why)) why = "خد بالك من الصيغة الصح في الجملة اللي فوق.";
@@ -427,8 +438,9 @@ function vConvo(raw){
 function vCorrection(raw){
   need(raw && typeof raw === "object", "no object");
   let had = raw.had === true;
-  let wrong = S(raw.wrong,150), right = S(raw.right,150), why = S(raw.why_ar,300);
+  let wrong = S(raw.wrong,400), right = S(raw.right,200), why = S(raw.why_ar,300);
   if(had && !hasEn(wrong) && hasEn(right)){ wrong = right; right = ""; }
+  if(had){ const sp = splitFix(wrong, right); wrong = S(sp[0],150); right = S(sp[1],170); }
   if(had && !hasEn(wrong)) had = false;
   need(had ? true : hasAr(why) || !had, "correction unusable");
   if(!hasAr(why)) why = "راجع الفرق بين الجملتين كويس، وهتلاقي القاعدة بسيطة.";
