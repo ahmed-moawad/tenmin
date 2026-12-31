@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تين مِن — مدرّب إنجليزي ١٠ دقايق</title>
+<meta name="theme-color" content="#0d1117">
+<style>
+:root{
+  --bg:#0d1117; --card:#161d27; --card2:#1d2734; --line:#28323f;
+  --txt:#eef2f7; --dim:#93a1b1; --accent:#ffc247; --accent2:#2dd4bf;
+  --good:#3ddc97; --bad:#ff6b6b; --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:"Cairo","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif}
+body{padding:14px 14px calc(24px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;line-height:1.65}
+h1{font-size:1.25rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:0 0 8px}
+p{margin:0 0 10px}
+.dim{color:var(--dim);font-size:.86rem}
+.screen{display:none;animation:fade .25s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card.soft{background:var(--card2)}
+button{font-family:inherit;font-size:1rem;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;
+  background:var(--accent);color:#1a1200;font-weight:700;width:100%;margin-top:8px;transition:.15s}
+button:active{transform:scale(.98)}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600}
+button.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+button.sm{width:auto;padding:9px 14px;font-size:.9rem;margin:0}
+.row{display:flex;gap:8px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.spacer{flex:1}
+input,textarea{width:100%;font-family:inherit;font-size:1rem;background:#0b1017;color:var(--txt);
+  border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:6px}
+textarea{min-height:74px;resize:vertical}
+label{font-size:.9rem;color:var(--dim);display:block;margin-top:10px}
+.pill{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;
+  padding:4px 10px;font-size:.78rem;color:var(--dim);margin:0 0 0 6px}
+.pill.live{color:var(--accent);border-color:#4a3a12}
+.bar{height:6px;background:#0b1017;border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .4s}
+.big{font-size:1.9rem;font-weight:800;letter-spacing:.5px}
+.en{direction:ltr;text-align:left;font-family:"Segoe UI",Roboto,system-ui,sans-serif}
+.word{font-size:1.8rem;font-weight:800;letter-spacing:.3px;direction:ltr;text-align:center}
+.emoji{font-size:4.4rem;line-height:1;text-align:center;margin:6px 0}
+.center{text-align:center}
+.chip{display:inline-block;background:#0b1017;border:1px solid var(--line);color:var(--txt);
+  border-radius:12px;padding:9px 12px;font-size:.9rem;margin:6px 6px 0 0;cursor:pointer}
+.chip:active{border-color:var(--accent)}
+.bubble{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0}
+.bubble.me{background:#10251f;border-color:#1d4d40}
+.tutor-en{font-size:1.12rem;font-weight:600}
+.err{color:var(--bad);font-size:.88rem;margin-top:8px;white-space:pre-wrap}
+.ok{color:var(--good);font-size:.88rem;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.4rem;color:var(--accent)}
+.stat span{font-size:.78rem;color:var(--dim)}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.fc{background:linear-gradient(160deg,#1b2534,#131a24);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{margin:0;flex:1;font-size:.9rem;padding:10px}
+.small-note{font-size:.78rem;color:var(--dim);margin-top:10px}
+kbd{background:#0b1017;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.85rem;direction:ltr;display:inline-block}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #4a3a12;border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-left:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.corr{background:#2a1416;border-color:#5a2a2e}
+.corr .en{color:#ffb4b4}
+.fixed .en{color:#a8f0d8}
+ul{margin:6px 0;padding-right:20px}
+li{margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<!-- ============ SETUP ============ -->
+<section id="s-setup" class="screen">
+  <h1>تين مِن <span class="pill">نسخة تجريبية</span></h1>
+  <p class="dim">درس إنجليزي ١٠ دقايق، إنجليزي لمتعلم عربي. محتاج مفتاح مجاني من جوجل مرة واحدة بس.</p>
+
+  <div class="card">
+    <h2>١. هات المفتاح</h2>
+    <p class="dim">افتح الرابط ده من المتصفح:</p>
+    <p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent)">aistudio.google.com/apikey</a></p>
+    <p class="dim">سجّل بحساب جوجل ← اضغط <b>Create API key</b> ← انسخ المفتاح (يبدأ بـ AIza). مفيش فلوس ومفيش كارت، والخطة المجانية كافية.</p>
+  </div>
+
+  <div class="card">
+    <h2>٢. الصقه هنا</h2>
+    <label for="keyIn">المفتاح</label>
+    <input id="keyIn" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="AIza...">
+    <div class="row" style="margin-top:10px">
+      <label style="margin:0;flex:1" for="modelIn">الموديل</label>
+      <select id="modelIn" style="width:auto;background:#0b1017;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px">
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+      </select>
+    </div>
+    <button id="btnSaveKey">احفظ واختبر</button>
+    <div id="setupMsg"></div>
+    <p class="small-note">المفتاح بيتخزن في متصفحك انت بس (localStorage) ومش بيتبعت لأي حتة غير جوجل.</p>
+  </div>
+</section>
+
+<!-- ============ HOME ============ -->
+<section id="s-home" class="screen">
+  <div class="row">
+    <h1 style="flex:1">أهلاً يا أحمد</h1>
+    <button class="sm ghost" id="btnSettings">⚙︎</button>
+  </div>
+  <div class="grid" style="margin:10px 0 12px">
+    <div class="stat"><b id="stStreak">0</b><span>أيام متتالية</span></div>
+    <div class="stat"><b id="stWords">0</b><span>كلمة محفوظة</span></div>
+    <div class="stat"><b id="stDue">0</b><span>مراجعة النهاردة</span></div>
+    <div class="stat"><b id="stSessions">0</b><span>جلسات</span></div>
+  </div>
+  <div class="card">
+    <h2>جلسة النهاردة</h2>
+    <p class="dim" id="homePlan">مراجعة سريعة ← ٥ كلمات جديدة ← محادثة موجهة ← تصحيح أهم غلطة ← ملخص.</p>
+    <button id="btnStart">ابدأ الـ١٠ دقايق</button>
+    <button class="ghost" id="btnCards">الفلاش كاردز</button>
+    <button class="ghost" id="btnProgress">شاشة التقدم</button>
+  </div>
+  <p class="small-note" id="homeHint"></p>
+</section>
+
+<!-- ============ SESSION ============ -->
+<section id="s-session" class="screen">
+  <div class="row">
+    <span class="pill live" id="stageLabel">مراجعة</span>
+    <span class="spacer"></span>
+    <span class="dim" id="timer">10:00</span>
+    <button class="sm ghost" id="btnQuit" style="margin-right:8px">خروج</button>
+  </div>
+  <div class="bar"><i id="progBar"></i></div>
+  <div id="stageBody" style="margin-top:12px"></div>
+  <div id="stageFoot"></div>
+</section>
+
+<!-- ============ CARDS ============ -->
+<section id="s-cards" class="screen">
+  <div class="row"><h1 style="flex:1">الفلاش كاردز</h1><button class="sm ghost" id="btnCardsHome">رجوع</button></div>
+  <p class="dim" id="cardsCount"></p>
+  <div id="cardsBody"></div>
+</section>
+
+<!-- ============ PROGRESS ============ -->
+<section id="s-progress" class="screen">
+  <div class="row"><h1 style="flex:1">التقدم</h1><button class="sm ghost" id="btnProgHome">رجوع</button></div>
+  <div class="grid" style="margin:10px 0 12px">
+    <div class="stat"><b id="pgSessions">0</b><span>جلسات كاملة</span></div>
+    <div class="stat"><b id="pgMinutes">0</b><span>دقايق تدريب</span></div>
+    <div class="stat"><b id="pgWords">0</b><span>كلمات</span></div>
+    <div class="stat"><b id="pgStreak">0</b><span>أطول سلسلة</span></div>
+  </div>
+  <div class="card">
+    <h2>آخر الجلسات</h2>
+    <div id="pgLog" class="dim">لسه مفيش جلسات.</div>
+  </div>
+  <div class="card">
+    <h2>مستوى الكلمات</h2>
+    <div id="pgLevels" class="dim"></div>
+  </div>
+</section>
+
+<div id="toast" style="position:fixed;bottom:18px;right:50%;transform:translateX(50%);background:#243040;border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:12px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none"></div>
+<script>
+"use strict";
+/* ---------- storage ---------- */
+const K = {key:"tenmin.key", model:"tenmin.model", cards:"tenmin.cards", stats:"tenmin.stats", log:"tenmin.log"};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  raw(k, d){ try{ return localStorage.getItem(k) || d; }catch(e){ return d; } },
+  setRaw(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+};
+const today = () => new Date().toISOString().slice(0,10);
+const daysBetween = (a,b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+const $ = id => document.getElementById(id);
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.opacity="1"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.opacity="0",2200); }
+
+/* ---------- cards / SRS (SM-2 lite) ---------- */
+function getCards(){ return store.get(K.cards, []); }
+function saveCards(c){ store.set(K.cards, c); }
+function dueCards(){
+  const t = today();
+  return getCards().filter(c => (c.due || t) <= t).sort((a,b)=> (a.due||"").localeCompare(b.due||""));
+}
+function upsertWord(w){
+  const cards = getCards();
+  const id = (w.en||"").toLowerCase().trim();
+  if(!id) return;
+  const ex = cards.find(c => c.id === id);
+  if(ex){ ex.ar = w.ar || ex.ar; ex.emoji = w.emoji || ex.emoji; return; }
+  cards.push({id, en:w.en, ar:w.ar, emoji:w.emoji||"📘", example:w.example||"", example_ar:w.example_ar||"",
+    created: today(), due: today(), interval:0, ease:2.3, reps:0, lapses:0});
+  saveCards(cards);
+}
+function gradeCard(id, known){
+  const cards = getCards();
+  const c = cards.find(x => x.id === id); if(!c) return;
+  if(known){
+    c.reps++; c.interval = c.interval ? Math.max(1, Math.round(c.interval * c.ease)) : 1;
+    if(c.interval > 60) c.interval = 60;
+    c.ease = Math.min(2.8, c.ease + 0.05);
+  } else {
+    c.lapses++; c.reps = 0; c.interval = 1; c.ease = Math.max(1.6, c.ease - 0.2);
+  }
+  const d = new Date(); d.setDate(d.getDate() + c.interval);
+  c.due = d.toISOString().slice(0,10);
+  c.last = today();
+  saveCards(cards);
+}
+
+/* ---------- stats ---------- */
+function getStats(){ return store.get(K.stats, {sessions:0, minutes:0, streak:0, bestStreak:0, lastDay:"", days:[]}); }
+function bumpStats(minutes){
+  const s = getStats(); s.sessions += 1; s.minutes += Math.round(minutes||0);
+  const t = today();
+  if(s.lastDay !== t){
+    s.streak = (s.lastDay && daysBetween(s.lastDay, t) === 1) ? s.streak + 1 : 1;
+    s.lastDay = t;
+    s.days = (s.days||[]).concat(t).slice(-60);
+  }
+  s.bestStreak = Math.max(s.bestStreak||0, s.streak);
+  store.set(K.stats, s);
+}
+function addLog(entry){
+  const log = store.get(K.log, []); log.unshift(entry); store.set(K.log, log.slice(0,30));
+}
+
+/* ---------- speech ---------- */
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = .92;
+    const v = speechSynthesis.getVoices().find(v => /en[-_]US/i.test(v.lang));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- model ---------- */
+const SYS = `You are a warm English tutor for an Egyptian Arabic-speaking adult learner at A2 level (his name is Ahmed).
+Rules:
+- Explanations, hints and feedback in Egyptian Arabic colloquial (عامية مصرية بسيطة), never Modern Standard stiffness.
+- English you produce must be short, natural and at A2 level: max 14 words per sentence.
+- Never invent grammar rules that do not exist. If the learner's sentence is correct, say it is correct.
+- Return ONLY valid JSON matching the requested shape. No markdown, no commentary.`;
+
+function key(){ return store.raw(K.key, ""); }
+function modelName(){ return store.raw(K.model, "gemini-2.5-flash"); }
+
+async function gemini(prompt, schema){
+  const k = key();
+  if(!k) throw new Error("NOKEY");
+  const body = {
+    contents: [{role:"user", parts:[{text: prompt}]}],
+    systemInstruction: {parts:[{text: SYS}]},
+    generationConfig: Object.assign({temperature:0.75, topP:0.9, maxOutputTokens:3000, responseMimeType:"application/json"},
+      /^gemini-2\.5/.test(modelName()) ? {thinkingConfig:{thinkingBudget:0}} : {},
+      schema ? {responseSchema: schema} : {})
+  };
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(modelName()) + ":generateContent?key=" + encodeURIComponent(k);
+  const res = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
+  const txt = await res.text();
+  if(!res.ok){
+    let detail = "";
+    try{ detail = (JSON.parse(txt).error||{}).message || ""; }catch(e){ detail = txt.slice(0,180); }
+    const err = new Error("HTTP " + res.status + " " + detail);
+    err.status = res.status; err.detail = detail; throw err;
+  }
+  let data; try{ data = JSON.parse(txt); }catch(e){ throw new Error("BADJSON_RESPONSE"); }
+  const cand = (data.candidates||[])[0];
+  if(!cand) throw new Error("NO_CANDIDATE");
+  const parts = ((cand.content||{}).parts||[]).map(p => p.text || "").join("");
+  return parseJsonLoose(parts);
+}
+function parseJsonLoose(s){
+  if(!s) throw new Error("EMPTY");
+  let t = s.trim().replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if(a >= 0 && b > a) t = t.slice(a, b+1);
+  return JSON.parse(t);
+}
+
+/* validation helpers */
+const S = (v, max=300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+const A = (v, max=10) => (Array.isArray(v) ? v.slice(0, max) : []);
+function need(cond, why){ if(!cond){ const e = new Error("INVALID:" + why); e.invalid = why; throw e; } }
+
+async function ask(prompt, schema, validate, fallback){
+  let lastErr = null;
+  for(let attempt=0; attempt<2; attempt++){
+    try{
+      const raw = await gemini(attempt === 0 ? prompt : prompt + "\n\nYour previous answer was rejected (" + (lastErr && lastErr.message) + "). Return ONLY the JSON object in the exact shape asked.", schema);
+      const out = validate(raw);
+      if(out) return {ok:true, data: out};
+    }catch(e){
+      lastErr = e;
+      if(e.status === 400 || e.status === 403) return {ok:false, data: fallback(), fatal:"المفتاح مش مقبول. راجع المفتاح من ⚙︎", err:e};
+      if(e.status === 429) return {ok:false, data: fallback(), fatal:"الخطة المجانية خلصت حصتها دلوقتي. جرّب بعد شوية أو بدّل الموديل.", err:e};
+      if(e.status === 404) return {ok:false, data: fallback(), fatal:"الموديل ده مش متاح على مفتاحك. بدّله من ⚙︎.", err:e};
+    }
+  }
+  return {ok:false, data: fallback(), fatal:null, err:lastErr};
+}
+
+/* ---------- fallback content (session always finishes) ---------- */
+const BANK = [
+  {en:"receipt", ar:"إيصال", emoji:"🧾", example:"Can I have the receipt, please?", example_ar:"ممكن الإيصال لو سمحت؟"},
+  {en:"invoice", ar:"فاتورة", emoji:"📄", example:"I sent the invoice yesterday.", example_ar:"بعَتّ الفاتورة امبارح."},
+  {en:"deadline", ar:"آخر ميعاد", emoji:"⏰", example:"The deadline is on Sunday.", example_ar:"آخر ميعاد يوم الحد."},
+  {en:"stock", ar:"مخزون", emoji:"📦", example:"We have no stock left.", example_ar:"مفيش مخزون باقي."},
+  {en:"shift", ar:"وردية", emoji:"🕗", example:"My shift starts at eight.", example_ar:"ورديتي بتبدأ الساعة ٨."},
+  {en:"colleague", ar:"زميل", emoji:"🧑‍💼", example:"My colleague will call you.", example_ar:"زميلي هيكلمك."},
+  {en:"salary", ar:"راتب", emoji:"💰", example:"The salary arrives on Thursday.", example_ar:"الراتب بيوصل يوم الخميس."},
+  {en:"budget", ar:"ميزانية", emoji:"📊", example:"This is over our budget.", example_ar:"ده أكتر من ميزانيتنا."},
+  {en:"customer", ar:"عميل", emoji:"🤝", example:"The customer is waiting outside.", example_ar:"العميل مستني برة."},
+  {en:"payment", ar:"دفعة", emoji:"💳", example:"We received the payment today.", example_ar:"استلمنا الدفعة النهاردة."},
+  {en:"expensive", ar:"غالي", emoji:"💸", example:"This one is too expensive.", example_ar:"ده غالي أوي."},
+  {en:"appointment", ar:"ميعاد", emoji:"📅", example:"I have an appointment at ten.", example_ar:"عندي ميعاد الساعة ١٠."},
+  {en:"confirm", ar:"يأكد", emoji:"✅", example:"Can you confirm the order?", example_ar:"تقدر تأكد الطلب؟"},
+  {en:"deliver", ar:"يوصّل", emoji:"🚚", example:"They deliver every morning.", example_ar:"بيوصّلوا كل صباح."},
+  {en:"mistake", ar:"غلطة", emoji:"❌", example:"I made a small mistake.", example_ar:"عملت غلطة صغيرة."},
+  {en:"improve", ar:"يحسّن", emoji:"📈", example:"I want to improve my English.", example_ar:"عايز أحسّن إنجليزيتي."},
+  {en:"borrow", ar:"يستلف", emoji:"🤲", example:"Can I borrow your pen?", example_ar:"ممكن أستلف القلم؟"},
+  {en:"agree", ar:"يوافق", emoji:"🙌", example:"I agree with you.", example_ar:"أنا موافق معاك."}
+];
+function fallbackWords(){
+  const known = new Set(getCards().map(c => c.id));
+  const pool = BANK.filter(w => !known.has(w.en.toLowerCase()));
+  const pick = (pool.length >= 5 ? pool : BANK).slice(0,5);
+  return {words: pick.map(w => Object.assign({note_ar:""}, w)), topic_ar:"كلمات شغل ويومية"};
+}
+function fallbackConvoTurn(turn, last){
+  const lines = [
+    {tutor_en:"Hi Ahmed! How was your day so far?", tutor_ar:"إزيك يا أحمد! يومك كان عامل إيه لحد دلوقتي؟", chips:["It was busy, but fine.","It was a normal day.","A bit tiring, honestly."]},
+    {tutor_en:"Nice. What did you do at work today?", tutor_ar:"حلو. عملت إيه في الشغل النهاردة؟", chips:["I checked some invoices.","I had a meeting with my manager.","I finished my tasks early."]},
+    {tutor_en:"Good. And what will you do tonight?", tutor_ar:"تمام. وهتعمل إيه بالليل؟", chips:["I will study English.","I will rest at home.","I will meet my friends."]}
+  ];
+  const l = lines[Math.min(turn, 2)];
+  return {tutor_en:l.tutor_en, tutor_ar:l.tutor_ar, correction:{had:false, wrong:"", right:"", why_ar:""}, chips:l.chips};
+}
+function fallbackCorrection(){
+  return {had:true, wrong:"I have 24 years.", right:"I am 24 years old.", why_ar:"في الإنجليزي بنقول العمر بـ am مش have. «عندي ٢٤ سنة» = I am 24 years old."};
+}
+function fallbackRecap(words){
+  return {summary_ar:"خلصت جلسة كاملة: راجعت كلماتك القديمة، خدت ٥ كلمات جديدة، واتكلمت إنجليزي ٣ مرات.",
+    lines: (words||[]).slice(0,3).map(w => ({en:w.example || ("I used the word " + w.en + "."), ar:w.example_ar || ("استخدمت كلمة " + w.ar + ".")})),
+    tip_ar:"النهاردة ركّز على نطق الكلمات الجديدة بصوت عالي مرة الصبح ومرة بالليل."};
+}
+
+/* ---------- schemas + validators ---------- */
+const SCHEMA_WORDS = {type:"OBJECT", properties:{
+  topic_ar:{type:"STRING"},
+  words:{type:"ARRAY", items:{type:"OBJECT", properties:{
+    en:{type:"STRING"}, ar:{type:"STRING"}, emoji:{type:"STRING"},
+    example:{type:"STRING"}, example_ar:{type:"STRING"}, note_ar:{type:"STRING"}
+  }, required:["en","ar","emoji","example","example_ar"]}}
+}, required:["words"]};
+
+const SCHEMA_CONVO = {type:"OBJECT", properties:{
+  tutor_en:{type:"STRING"}, tutor_ar:{type:"STRING"},
+  correction:{type:"OBJECT", properties:{had:{type:"BOOLEAN"}, wrong:{type:"STRING"}, right:{type:"STRING"}, why_ar:{type:"STRING"}}, required:["had"]},
+  chips:{type:"ARRAY", items:{type:"STRING"}}
+}, required:["tutor_en","tutor_ar","correction"]};
+
+const SCHEMA_CORRECTION = {type:"OBJECT", properties:{
+  had:{type:"BOOLEAN"}, wrong:{type:"STRING"}, right:{type:"STRING"}, why_ar:{type:"STRING"}, encourage_ar:{type:"STRING"}
+}, required:["had","why_ar"]};
+
+const SCHEMA_RECAP = {type:"OBJECT", properties:{
+  summary_ar:{type:"STRING"},
+  lines:{type:"ARRAY", items:{type:"OBJECT", properties:{en:{type:"STRING"}, ar:{type:"STRING"}}, required:["en","ar"]}},
+  tip_ar:{type:"STRING"}
+}, required:["summary_ar","lines","tip_ar"]};
+
+function vWords(raw){
+  need(raw && typeof raw === "object", "no object");
+  const ws = A(raw.words, 5).map(w => ({
+    en: S(w.en, 40), ar: S(w.ar, 60), emoji: S(w.emoji, 8) || "📘",
+    example: S(w.example, 120), example_ar: S(w.example_ar, 160), note_ar: S(w.note_ar, 160)
+  })).filter(w => w.en && w.ar && w.example);
+  need(ws.length === 5, "need 5 usable words, got " + ws.length);
+  return {words: ws, topic_ar: S(raw.topic_ar, 80) || "كلمات جديدة"};
+}
+function vConvo(raw){
+  need(raw && typeof raw === "object", "no object");
+  const en = S(raw.tutor_en, 200), ar = S(raw.tutor_ar, 240);
+  need(en.length > 2, "empty tutor line");
+  need(/[a-zA-Z]/.test(en), "tutor line not English");
+  const c = raw.correction && typeof raw.correction === "object" ? raw.correction : {};
+  const had = c.had === true;
+  need(had ? (S(c.wrong,120) && S(c.right,120)) : true, "correction incomplete");
+  return {tutor_en: en, tutor_ar: ar || "—",
+    correction: {had: had, wrong: S(c.wrong,140), right: S(c.right,140), why_ar: S(c.why_ar,260)},
+    chips: A(raw.chips, 3).map(x => S(x, 90)).filter(Boolean)};
+}
+function vCorrection(raw){
+  need(raw && typeof raw === "object", "no object");
+  const had = raw.had === true;
+  need(had ? (S(raw.wrong,140) && S(raw.right,140) && S(raw.why_ar,260)) : S(raw.why_ar, 260) !== "" || true, "correction incomplete");
+  return {had: had, wrong: S(raw.wrong,150), right: S(raw.right,150), why_ar: S(raw.why_ar,300), encourage_ar: S(raw.encourage_ar,200)};
+}
+function vRecap(raw){
+  need(raw && typeof raw === "object", "no object");
+  const lines = A(raw.lines, 4).map(l => ({en:S(l.en,140), ar:S(l.ar,180)})).filter(l => l.en);
+  need(lines.length >= 1, "no recap lines");
+  return {summary_ar: S(raw.summary_ar, 400) || "خلصت الجلسة.", lines: lines, tip_ar: S(raw.tip_ar, 300)};
+}
+
+/* ---------- session engine ---------- */
+const STAGES = [
+  {id:"review", label:"مراجعة", w:15},
+  {id:"words", label:"٥ كلمات", w:40},
+  {id:"convo", label:"محادثة", w:30},
+  {id:"correction", label:"تصحيح", w:10},
+  {id:"recap", label:"ملخص", w:5}
+];
+const SES = {stage:"review", words:[], convo:[], turns:0, mistake:null, reviewQueue:[], started:0, tick:null, modelErrors:0, usedFallback:false};
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
+  $(id).classList.add("on");
+  window.scrollTo(0,0);
+}
+function setStage(id){
+  SES.stage = id;
+  const i = STAGES.findIndex(s => s.id === id);
+  const st = STAGES[i];
+  $("stageLabel").textContent = st.label;
+  const done = STAGES.slice(0, i).reduce((a,b) => a + b.w, 0);
+  $("progBar").style.width = done + "%";
+}
+function stageDone(id){
+  const i = STAGES.findIndex(s => s.id === id);
+  const done = STAGES.slice(0, i+1).reduce((a,b) => a + b.w, 0);
+  $("progBar").style.width = Math.min(100, done) + "%";
+}
+function startTimer(){
+  SES.started = Date.now();
+  clearInterval(SES.tick);
+  SES.tick = setInterval(() => {
+    const left = 600 - Math.floor((Date.now() - SES.started)/1000);
+    if(left >= 0){
+      const m = String(Math.floor(left/60)).padStart(2,"0"), s = String(left%60).padStart(2,"0");
+      $("timer").textContent = m + ":" + s;
+    } else {
+      const over = Math.floor((Date.now() - SES.started)/1000) - 600;
+      $("timer").textContent = "+" + Math.floor(over/60) + ":" + String(over%60).padStart(2,"0");
+    }
+  }, 1000);
+}
+function minutesUsed(){ return Math.max(1, Math.round((Date.now() - SES.started)/60000)); }
+
+function startSession(){
+  if(!key()){ showScreen("s-setup"); return; }
+  Object.assign(SES, {stage:"review", words:[], convo:[], turns:0, mistake:null, modelErrors:0, usedFallback:false});
+  SES.reviewQueue = dueCards().slice(0, 5);
+  showScreen("s-session"); startTimer();
+  if(SES.reviewQueue.length) renderReview(); else startWords();
+}
+
+/* ---- stage: review ---- */
+function renderReview(){
+  setStage("review");
+  const q = SES.reviewQueue;
+  let i = 0;
+  function draw(){
+    if(i >= q.length){ stageDone("review"); startWords(); return; }
+    const c = q[i];
+    $("stageBody").innerHTML = `
+      <div class="card center">
+        <p class="dim">مراجعة ${i+1} من ${q.length}</p>
+        <div class="emoji">${esc(c.emoji||"📘")}</div>
+        <div class="word en">${esc(c.en)}</div>
+        <p class="dim" id="revAr" style="visibility:hidden;margin-top:10px;font-size:1.05rem">${esc(c.ar)}</p>
+        <button class="ghost" id="revShow">شوف المعنى</button>
+      </div>`;
+    $("stageFoot").innerHTML = `
+      <div class="row" id="revBtns" style="display:none">
+        <button class="sec" id="revNo" style="margin:0">نسيتها</button>
+        <button id="revYes" style="margin:0">عرفتها</button>
+      </div>`;
+    $("revShow").onclick = () => {
+      $("revAr").style.visibility = "visible";
+      $("revShow").style.display = "none";
+      $("revBtns").style.display = "flex";
+      speak(c.en);
+    };
+    $("revYes").onclick = () => { gradeCard(c.id, true); i++; draw(); };
+    $("revNo").onclick  = () => { gradeCard(c.id, false); i++; draw(); };
+  }
+  draw();
+}
+
+/* ---- stage: words ---- */
+function startWords(){
+  setStage("words");
+  $("stageBody").innerHTML = `<div class="card center"><p>بجهّز ٥ كلمات جديدة ليك<span class="spin"></span></p></div>`;
+  $("stageFoot").innerHTML = "";
+  const known = getCards().map(c => c.en).slice(-40).join(", ") || "none yet";
+  const prompt = `Give Ahmed 5 NEW English words or short phrases for a 10-minute A2 lesson. Useful for an Egyptian accountant who works with warehouses, invoices and customers, and also for daily life.
+Do not repeat any of these words he already has: ${known}
+For each word: the English word, its Egyptian Arabic meaning (ar), ONE emoji that shows the meaning (emoji), a very short A2 example sentence in English (example), the Egyptian Arabic translation of that sentence (example_ar), and a one-line Egyptian Arabic note on when to use it (note_ar).
+Make the 5 words feel like a small set about one situation. Put the situation in topic_ar (Arabic).
+Return JSON: {"topic_ar":string,"words":[{"en":string,"ar":string,"emoji":string,"example":string,"example_ar":string,"note_ar":string}]}`;
+  ask(prompt, SCHEMA_WORDS, vWords, fallbackWords).then(res => {
+    if(res.fatal) toast(res.fatal);
+    if(!res.ok) SES.usedFallback = true;
+    SES.words = res.data.words;
+    SES.topic_ar = res.data.topic_ar;
+    drawWord(0);
+  });
+}
+function drawWord(n){
+  const ws = SES.words;
+  if(n >= ws.length){ stageDone("words"); startConvo(); return; }
+  const w = ws[n];
+  $("stageBody").innerHTML = `
+    <div class="card center">
+      <p class="dim">كلمة ${n+1} من ${ws.length}${SES.topic_ar ? " · " + esc(SES.topic_ar) : ""}</p>
+      <div class="emoji">${esc(w.emoji)}</div>
+      <div class="word en">${esc(w.en)}</div>
+      <p style="font-size:1.15rem;margin-top:6px">${esc(w.ar)}</p>
+      <button class="ghost" id="sayWord" style="width:auto;padding:8px 14px">🔊 اسمعها</button>
+      <div class="hr"></div>
+      <p class="en" style="font-size:1.02rem">${esc(w.example)}</p>
+      <p class="dim">${esc(w.example_ar)}</p>
+      ${w.note_ar ? `<p class="dim">💡 ${esc(w.note_ar)}</p>` : ""}
+    </div>`;
+  $("stageFoot").innerHTML = `<button id="nextWord">${n === ws.length-1 ? "خلصت الكلمات، نبدأ المحادثة" : "الكلمة اللي بعدها"}</button>`;
+  $("sayWord").onclick = () => speak(w.en + ". " + w.example);
+  $("nextWord").onclick = () => drawWord(n+1);
+  speak(w.en);
+}
+
+/* ---- stage: convo ---- */
+function startConvo(){
+  setStage("convo"); SES.turns = 0; SES.convo = [];
+  $("stageBody").innerHTML = `<div class="card"><p class="dim">محادثة قصيرة، ٣ ردود. اكتب إنجليزي زي ما تعرف، ولو غلط مش مشكلة.<span class="spin"></span></p></div>`;
+  $("stageFoot").innerHTML = "";
+  nextTurn();
+}
+function convoPrompt(){
+  const words = SES.words.map(w => w.en).join(", ");
+  const history = SES.convo.map(m => (m.role === "user" ? "Ahmed: " : "Tutor: ") + m.text).join("\n") || "(conversation just started)";
+  return `Continue a friendly 3-turn English conversation with Ahmed (A2, Egyptian Arabic speaker). This is turn ${SES.turns+1} of 3.
+Words he just learned: ${words}. Use one of them naturally when it fits.
+Conversation so far:
+${history}
+
+Tasks:
+1. If his last message has an English mistake, correct ONLY the most important one: set correction.had=true, wrong = his exact wrong phrase (short), right = the corrected phrase, why_ar = one simple Egyptian Arabic sentence explaining why. If it is fine or there is no message yet, correction.had=false and leave the other fields empty.
+2. Then write the next tutor line: tutor_en = one short friendly sentence/question in English (max 14 words) that reacts to what he said and keeps the conversation going. tutor_ar = the same line in Egyptian Arabic so he understands.
+3. chips = 3 very short example answers he could give (English, max 6 words each), as help only.
+Return JSON: {"tutor_en":string,"tutor_ar":string,"correction":{"had":boolean,"wrong":string,"right":string,"why_ar":string},"chips":[string]}`;
+}
+function nextTurn(){
+  if(SES.turns >= 3){ stageDone("convo"); startCorrection(); return; }
+  $("stageFoot").innerHTML = "";
+  ask(convoPrompt(), SCHEMA_CONVO, vConvo, () => { SES.usedFallback = true; return fallbackConvoTurn(SES.turns); }).then(res => {
+    if(res.fatal) toast(res.fatal);
+    const d = res.data;
+    if(d.correction && d.correction.had){
+      SES.convo.push({role:"note", text:"correction:" + d.correction.wrong + " → " + d.correction.right + " | " + d.correction.why_ar});
+      if(!SES.mistake) SES.mistake = d.correction;
+    }
+    SES.convo.push({role:"tutor", text:d.tutor_en});
+    renderTurn(d);
+  });
+}
+function renderTurn(d){
+  const history = SES.convo.filter(m => m.role === "user" || m.role === "tutor").map(m =>
+    `<div class="bubble ${m.role === "user" ? "me" : ""}"><span class="dim">${m.role === "user" ? "انت" : "المدرّب"}</span><div class="${m.role === "tutor" ? "en tutor-en" : ""}">${esc(m.text)}</div></div>`
+  ).join("");
+  $("stageBody").innerHTML = `
+    <div class="card">
+      ${history}
+      ${d.correction && d.correction.had ? `<div class="bubble corr"><span class="dim">تصحيح سريع</span>
+        <div class="en">${esc(d.correction.wrong)} → ${esc(d.correction.right)}</div>
+        <p class="dim" style="margin:6px 0 0">${esc(d.correction.why_ar)}</p></div>` : ""}
+      <div class="bubble"><span class="dim">المدرّب</span>
+        <div class="en tutor-en">${esc(d.tutor_en)}</div>
+        <p class="dim" style="margin:6px 0 0">${esc(d.tutor_ar)}</p>
+        <button class="ghost" id="sayTutor" style="width:auto;padding:7px 12px;font-size:.85rem">🔊</button>
+      </div>
+      <div id="chips">${(d.chips||[]).map(c => `<span class="chip" data-c="${esc(c)}">${esc(c)}</span>`).join("")}</div>
+    </div>`;
+  $("stageFoot").innerHTML = `
+    <div class="card soft">
+      <label for="ans">ردّك بالإنجليزي</label>
+      <textarea id="ans" placeholder="Type your answer in English..."></textarea>
+      <button id="sendAns">ابعت</button>
+      <button class="ghost" id="skipAns">عدّي السؤال ده</button>
+    </div>`;
+  $("sayTutor").onclick = () => speak(d.tutor_en);
+  document.querySelectorAll("#chips .chip").forEach(ch => ch.onclick = () => { $("ans").value = ch.dataset.c; $("ans").focus(); });
+  $("sendAns").onclick = () => sendAnswer($("ans").value);
+  $("skipAns").onclick = () => { SES.turns++; nextTurn(); };
+  speak(d.tutor_en);
+}
+function sendAnswer(text){
+  const t = (text||"").trim();
+  if(t.length < 1){ toast("اكتب رد قصير الأول"); return; }
+  SES.convo.push({role:"user", text:t});
+  SES.turns++;
+  nextTurn();
+}
+
+/* ---- stage: correction ---- */
+function startCorrection(){
+  setStage("correction");
+  $("stageBody").innerHTML = `<div class="card center"><p>بجمع أهم غلطة عندك<span class="spin"></span></p></div>`;
+  $("stageFoot").innerHTML = "";
+  const answers = SES.convo.filter(m => m.role === "user").map(m => m.text);
+  if(!answers.length){
+    renderCorrection({had:false, wrong:"", right:"", why_ar:"مردتش على الأسئلة المرة دي، فمفيش غلطة أعدلها. المرة الجاية جرّب تكتب أي حاجة، حتى كلمتين.", encourage_ar:"أهم حاجة إنك تتكلم، والباقي بيتظبط بالتدريب."});
+    return;
+  }
+  const prompt = `Here are Ahmed's English answers in today's conversation:
+${answers.map((a,i) => (i+1) + ". " + a).join("\n")}
+
+Pick the single most useful mistake to teach him now (grammar, word order, or a wrong word). If there is no real mistake, set had=false and praise him in encourage_ar.
+Return JSON: {"had":boolean,"wrong":string,"right":string,"why_ar":string,"encourage_ar":string}
+- wrong: his exact wrong words (short)
+- right: the corrected sentence
+- why_ar: one simple Egyptian Arabic sentence explaining the rule
+- encourage_ar: one short encouraging Egyptian Arabic sentence`;
+  ask(prompt, SCHEMA_CORRECTION, vCorrection, fallbackCorrection).then(res => {
+    if(res.fatal) toast(res.fatal);
+    if(!res.ok) SES.usedFallback = true;
+    renderCorrection(res.data);
+  });
+}
+function renderCorrection(c){
+  stageDone("correction");
+  $("stageBody").innerHTML = `
+    <div class="card ${c.had ? "corr" : "fixed"}">
+      <h2>${c.had ? "أهم غلطة النهاردة" : "مفيش غلطة كبيرة"}</h2>
+      ${c.had ? `<div class="en" style="font-size:1.05rem;text-decoration:line-through;opacity:.8">${esc(c.wrong)}</div>
+      <div class="en" style="font-size:1.15rem;font-weight:700;margin-top:6px">${esc(c.right)}</div>` : ""}
+      <p style="margin-top:10px">${esc(c.why_ar)}</p>
+      ${c.encourage_ar ? `<p class="dim">${esc(c.encourage_ar)}</p>` : ""}
+    </div>`;
+  $("stageFoot").innerHTML = `<button id="toRecap">الملخص</button>`;
+  $("toRecap").onclick = () => startRecap();
+}
+
+/* ---- stage: recap ---- */
+function startRecap(){
+  setStage("recap");
+  $("stageBody").innerHTML = `<div class="card center"><p>بجمع الملخص<span class="spin"></span></p></div>`;
+  $("stageFoot").innerHTML = "";
+  const words = SES.words.map(w => w.en + " (" + w.ar + ")").join(", ");
+  const answers = SES.convo.filter(m => m.role === "user").map(m => m.text).join(" | ") || "(no answers)";
+  const prompt = `Wrap up today's 10-minute lesson for Ahmed.
+New words: ${words}
+His answers: ${answers}
+Return JSON: {"summary_ar":string,"lines":[{"en":string,"ar":string}],"tip_ar":string}
+- summary_ar: 1-2 Egyptian Arabic sentences on what he did today.
+- lines: 2 or 3 short A2 English sentences he can say tomorrow using today's words, each with its Egyptian Arabic translation.
+- tip_ar: one practical Egyptian Arabic tip for tomorrow.`;
+  ask(prompt, SCHEMA_RECAP, vRecap, () => { SES.usedFallback = true; return fallbackRecap(SES.words); }).then(res => {
+    if(res.fatal) toast(res.fatal);
+    if(!res.ok) SES.usedFallback = true;
+    finishSession(res.data);
+  });
+}
+function finishSession(recap){
+  SES.words.forEach(upsertWord);
+  const mins = minutesUsed();
+  bumpStats(mins);
+  addLog({date: today(), minutes: mins, words: SES.words.map(w => w.en), mistake: SES.mistake ? SES.mistake.right : "", fallback: SES.usedFallback});
+  stageDone("recap");
+  clearInterval(SES.tick);
+  $("stageBody").innerHTML = `
+    <div class="card fixed">
+      <h2>خلصت الجلسة ✅</h2>
+      <p>${esc(recap.summary_ar)}</p>
+      <div class="hr"></div>
+      ${recap.lines.map(l => `<div class="bubble"><div class="en">${esc(l.en)}</div><p class="dim" style="margin:4px 0 0">${esc(l.ar)}</p></div>`).join("")}
+      <p class="dim">💡 ${esc(recap.tip_ar)}</p>
+      <div class="hr"></div>
+      <p class="dim">الكلمات اللي اتخزنت للمراجعة:</p>
+      <p>${SES.words.map(w => esc(w.emoji) + " " + esc(w.en) + " — " + esc(w.ar)).join("<br>")}</p>
+    </div>`;
+  $("stageFoot").innerHTML = `<button id="doneHome">تمام، رجّعني للرئيسية</button>`;
+  $("doneHome").onclick = () => { refreshHome(); showScreen("s-home"); };
+  refreshHome();
+}
+
+/* ---------- helpers ---------- */
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* ---------- home ---------- */
+function refreshHome(){
+  const s = getStats(), cards = getCards(), due = dueCards();
+  const streak = s.lastDay && daysBetween(s.lastDay, today()) <= 1 ? s.streak : 0;
+  $("stStreak").textContent = streak;
+  $("stWords").textContent = cards.length;
+  $("stDue").textContent = due.length;
+  $("stSessions").textContent = s.sessions || 0;
+  const h = $("homeHint");
+  if(!key()) h.textContent = "لسه مضفتش المفتاح. اضغط ⚙︎ وحطه.";
+  else if(s.lastDay === today()) h.textContent = "عملت جلسة النهاردة ✅ لو حبيت جلسة تانية، عادي.";
+  else h.textContent = "";
+  $("homePlan").textContent = due.length
+    ? "مراجعة " + due.length + " كلمة مستحقة ← ٥ كلمات جديدة ← محادثة موجهة ← تصحيح أهم غلطة ← ملخص."
+    : "٥ كلمات جديدة ← محادثة موجهة ← تصحيح أهم غلطة ← ملخص.";
+}
+
+/* ---------- flashcards screen ---------- */
+function renderCards(){
+  const cards = getCards().slice().sort((a,b) => (a.due||"").localeCompare(b.due||""));
+  $("cardsCount").textContent = cards.length ? cards.length + " كلمة محفوظة · " + dueCards().length + " مستحقة النهاردة" : "";
+  if(!cards.length){
+    $("cardsBody").innerHTML = `<div class="card center"><p>لسه مفيش كلمات. خلّص جلسة الأول.</p></div>`;
+    return;
+  }
+  $("cardsBody").innerHTML = cards.map(c => `
+    <div class="card soft" data-id="${esc(c.id)}" style="cursor:pointer">
+      <div class="row">
+        <span style="font-size:1.6rem">${esc(c.emoji||"📘")}</span>
+        <div style="flex:1">
+          <div class="en" style="font-weight:700;font-size:1.05rem">${esc(c.en)}</div>
+          <div class="dim arh" style="visibility:hidden">${esc(c.ar)}</div>
+        </div>
+        <span class="pill">${esc(c.due||"")}</span>
+      </div>
+    </div>`).join("");
+  document.querySelectorAll("#cardsBody .card").forEach(el => {
+    el.onclick = () => {
+      const ar = el.querySelector(".arh");
+      ar.style.visibility = ar.style.visibility === "visible" ? "hidden" : "visible";
+      speak(el.querySelector(".en").textContent);
+    };
+  });
+}
+
+/* ---------- progress screen ---------- */
+function renderProgress(){
+  const s = getStats(), cards = getCards(), log = store.get(K.log, []);
+  $("pgSessions").textContent = s.sessions || 0;
+  $("pgMinutes").textContent = s.minutes || 0;
+  $("pgWords").textContent = cards.length;
+  $("pgStreak").textContent = s.bestStreak || 0;
+  $("pgLog").innerHTML = log.length ? log.map(l => `
+    <div style="margin-bottom:8px">
+      <b>${esc(l.date)}</b> · ${l.minutes} دقيقة · ${l.words.length} كلمة${l.fallback ? " · <span style='color:var(--dim)'>(محتوى احتياطي)</span>" : ""}
+      ${l.mistake ? `<div class="dim en" style="font-size:.82rem">${esc(l.mistake)}</div>` : ""}
+    </div>`).join("") : "لسه مفيش جلسات.";
+  const buckets = {"جديدة (٠ يوم)":0, "قريبة (١–٣ أيام)":0, "متوسطة (٤–١٤ يوم)":0, "ثابتة (١٥+)":0};
+  cards.forEach(c => {
+    const i = c.interval||0;
+    if(i === 0) buckets["جديدة (٠ يوم)"]++;
+    else if(i <= 3) buckets["قريبة (١–٣ أيام)"]++;
+    else if(i <= 14) buckets["متوسطة (٤–١٤ يوم)"]++;
+    else buckets["ثابتة (١٥+)"]++;
+  });
+  $("pgLevels").innerHTML = Object.keys(buckets).map(k => `<div class="row"><span style="flex:1">${k}</span><b>${buckets[k]}</b></div>`).join("");
+}
+
+/* ---------- setup ---------- */
+async function testKey(){
+  const msg = $("setupMsg");
+  msg.innerHTML = `<div class="dim">بختبر المفتاح<span class="spin"></span></div>`;
+  try{
+    const out = await gemini("Reply with JSON: {\"ok\":true}", {type:"OBJECT", properties:{ok:{type:"BOOLEAN"}}, required:["ok"]});
+    if(out && out.ok === true){
+      msg.innerHTML = `<div class="ok">المفتاح شغال ✅</div>`;
+      return true;
+    }
+    msg.innerHTML = `<div class="err">المفتاح رد بشكل غريب. جرّب تاني.</div>`;
+    return false;
+  }catch(e){
+    let m = "المفتاح مش شغال: " + (e.message||"خطأ");
+    if(e.status === 400 || e.status === 403) m = "المفتاح غلط أو مش مفعّل. انسخه تاني من AI Studio (يبدأ بـ AIza).";
+    if(e.status === 429) m = "المفتاح شغال بس الحصة المجانية خلصت دلوقتي. جرّب بعد شوية.";
+    if(e.status === 404) m = "الموديل " + modelName() + " مش متاح على المفتاح ده. جرّب gemini-2.0-flash.";
+    if(e.message === "Failed to fetch") m = "المتصفح مش عارف يوصل لجوجل. اتأكد من النت وجرّب تاني.";
+    msg.innerHTML = `<div class="err">${esc(m)}</div>`;
+    return false;
+  }
+}
+function boot(){
+  const k = key();
+  if(k) $("keyIn").value = k.slice(0,6) + "••••" + k.slice(-4);
+  $("modelIn").value = modelName();
+  if(k){ refreshHome(); showScreen("s-home"); } else { showScreen("s-setup"); }
+}
+
+/* ---------- wiring ---------- */
+$("btnSaveKey").onclick = async () => {
+  const v = $("keyIn").value.trim();
+  if(v && !/•/.test(v)) store.setRaw(K.key, v);
+  store.setRaw(K.model, $("modelIn").value);
+  if(!key()){ $("setupMsg").innerHTML = `<div class="err">الصق المفتاح الأول.</div>`; return; }
+  const ok = await testKey();
+  if(ok){ refreshHome(); setTimeout(() => showScreen("s-home"), 600); }
+};
+$("btnSettings").onclick = () => { $("keyIn").value = key() ? key().slice(0,6) + "••••" + key().slice(-4) : ""; $("modelIn").value = modelName(); $("setupMsg").innerHTML = ""; showScreen("s-setup"); };
+$("btnStart").onclick = startSession;
+$("btnCards").onclick = () => { renderCards(); showScreen("s-cards"); };
+$("btnProgress").onclick = () => { renderProgress(); showScreen("s-progress"); };
+$("btnCardsHome").onclick = () => { refreshHome(); showScreen("s-home"); };
+$("btnProgHome").onclick = () => { refreshHome(); showScreen("s-home"); };
+$("btnQuit").onclick = () => {
+  if(!confirm("تخرج من الجلسة؟ اللي عملته هيتلغى.")) return;
+  clearInterval(SES.tick); refreshHome(); showScreen("s-home");
+};
+boot();
+</script>
+</body>
+</html>
